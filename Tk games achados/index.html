@@ -10,15 +10,21 @@
       font-family: Arial, sans-serif;
       background-color: #0d0d11;
       color: #ffffff;
+      text-align: center;
     }
     .banner-da-loja {
-      display: inline-block;
-      width: 100%;
-      text-align: center;
-      margin-top: -10px;
-      margin-bottom: 20px;
+      margin-top: 10px;
+      margin-bottom: 15px;
     }
-    .banner-da-loja a {
+    .banner-da-loja img {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+    .botao-loja {
       display: inline-block;
       background: linear-gradient(135deg, #1f1b0e 0%, #2a2211 50%, #1f1b0e 100%);
       color: #f6d365;
@@ -29,6 +35,7 @@
       font-weight: bold;
       text-decoration: none;
       box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      margin-top: 15px;
     }
     .grade-de-produtos {
       padding: 10px;
@@ -38,7 +45,11 @@
 <body>
 
   <div class="banner-da-loja">
-    <a href="URL_DA_SUA_LOJA">VISITAR MINHA LOJA CLIQUE AQUI</a>
+    <!-- Substitua o texto abaixo pelo link ou nome do arquivo da sua imagem -->
+    <img src="URL_DA_SUA_IMAGEM_DO_BANNER" alt="Capa da Loja">
+    <br>
+    <!-- Substitua o texto abaixo pelo link real da sua loja -->
+    <a href="URL_DA_SUA_LOJA" class="botao-loja">VISITAR MINHA LOJA CLIQUE AQUI</a>
   </div>
 
   <div class="grade-de-produtos">
