@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — TK Games Achados</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #141418;
+      --border: #2c2c35;
+      --gold: #d4af37;
+      --gold-bright: #f6d365;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 16px 16px 90px; display: flex; justify-content: center; }
+    .wrap { width: 100%; max-width: 720px; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    header h1 { font-size: 1.25rem; color: var(--gold-bright); margin: 0; }
+    header a { color: var(--text); text-decoration: none; font-size: 0.85rem; border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--gold-bright); margin: 0 0 14px; display: flex; justify-content: space-between; align-items: center; }
+
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input[type="text"], input[type="url"], textarea {
+      width: 100%; background: #0c0c0f; border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; margin-bottom: 12px;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+
+    .row-check {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.88rem; cursor: pointer;
+    }
+    .row-check input { width: 17px; height: 17px; accent-color: var(--gold); }
+
+    .item-box {
+      background: #0d0d11; border: 1px solid #26262e; border-radius: 10px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .item-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .badge-pin {
+      background: rgba(212, 175, 55, 0.15); color: var(--gold-bright); border: 1px solid var(--gold);
+      font-size: 0.72rem; padding: 3px 8px; border-radius: 99px; font-weight: 700;
+    }
+    .badge-home {
+      background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #22c55e;
+      font-size: 0.72rem; padding: 3px 8px; border-radius: 99px; font-weight: 700;
+    }
+
+    .btn-sm {
+      background: #202028; color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 7px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
+    }
+    .btn-sm:hover { border-color: var(--gold); }
+    .btn-danger { color: #f87171; border-color: rgba(248, 113, 113, 0.3); }
+    .btn-gold {
+      background: linear-gradient(180deg, #d4af37, #9c7318); color: #000; border: none;
+      padding: 9px 14px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    }
+
+    .save-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(12, 12, 16, 0.95); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--gold); padding: 12px 16px;
+      display: flex; justify-content: center; z-index: 50;
+    }
+    .save-btn {
+      width: 100%; max-width: 720px; background: linear-gradient(180deg, #f6d365, #d4af37);
+      color: #000; border: none; padding: 14px; border-radius: 10px;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; top: 16px; right: 16px; background: #16a34a; color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem;
+      display: none; z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Salvo com sucesso!</div>
+
+  <div class="wrap">
+    <header>
+      <h1>⚙ Painel TK Games Achados</h1>
+      <a href="/" target="_blank">Ver Site ↗</a>
+    </header>
+
+    <div class="card">
+      <h2>1. Topo e Botão Principal</h2>
+      <label>URL da Imagem do Banner Superior</label>
+      <input type="url" id="bannerUrl" placeholder="https://..." />
+
+      <label class="row-check">
+        <input type="checkbox" id="ctaVisible" />
+        Exibir Botão Principal Dourado abaixo do banner
+      </label>
+
+      <label>Texto Principal do Botão Dourado</label>
+      <textarea id="ctaTitle" rows="2"></textarea>
+
+      <label>Subtítulo do Botão Dourado</label>
+      <input type="text" id="ctaSubtitle" />
+
+      <label>Link de Destino do Botão Dourado</label>
+      <input type="url" id="ctaUrl" />
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>2. Produtos e Links Pinterest</span>
+        <button type="button" class="btn-gold" onclick="addProduct()">+ Novo Produto</button>
+      </h2>
+      <label>Título da Seção de Destaques</label>
+      <input type="text" id="featuredTitle" />
+
+      <div id="productsContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>3. Botões Dinâmicos Extras</span>
+        <button type="button" class="btn-gold" onclick="addExtraButton()">+ Novo Botão</button>
+      </h2>
+      <label>Título da Seção de Botões (deixe vazio para ocultar título)</label>
+      <input type="text" id="extraButtonsTitle" placeholder="Ex: Outras Plataformas" />
+
+      <div id="buttonsContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>4. Rodapé Legal e Métricas</h2>
+      <label>Aviso Legal / Plataforma Afiliada (Editável a qualquer momento)</label>
+      <textarea id="footerText" rows="3"></textarea>
+
+      <label>ID do Google Analytics 4 (Ex: G-XXXXXXXXXX)</label>
+      <input type="text" id="gaId" placeholder="G-XXXXXXXXXX" />
+    </div>
+  </div>
+
+  <div class="save-bar">
+    <button type="button" class="save-btn" onclick="saveConfig()">SALVAR TODAS AS ALTERAÇÕES</button>
+  </div>
+
+  <script>
+    let config = {};
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.background = isError ? "#dc2626" : "#16a34a";
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    function slugify(text) {
+      return text.toString().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "") || ("item-" + Date.now());
+    }
+
+    function copyPinLink(slug) {
+      const fullUrl = `${window.location.origin}/?p=${encodeURIComponent(slug)}`;
+      navigator.clipboard.writeText(fullUrl);
+      showToast("Link Pinterest copiado: " + fullUrl);
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("productsContainer");
+      container.innerHTML = "";
+
+      (config.products || []).forEach((prod, idx) => {
+        const isHome = prod.visibleOnHome !== false;
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div class="item-header">
+            <span class="${isHome ? "badge-home" : "badge-pin"}">
+              ${isHome ? "Vitrine Principal + Pinterest" : "Oculto na Vitrine (Só Pinterest)"}
+            </span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm" onclick="copyPinLink('${prod.slug}')">📋 Copiar Link Pinterest</button>
+              <button type="button" class="btn-sm" onclick="moveItem('products', ${idx}, -1)">↑</button>
+              <button type="button" class="btn-sm" onclick="moveItem('products', ${idx}, 1)">↓</button>
+              <button type="button" class="btn-sm btn-danger" onclick="removeItem('products', ${idx})">Excluir</button>
+            </div>
+          </div>
+
+          <label>Nome do Produto</label>
+          <input type="text" value="${prod.name || ""}" oninput="updateProd(${idx}, 'name', this.value)" />
+
+          <label>Link de Afiliado (Amazon, Mercado Livre, Shopee, etc.)</label>
+          <input type="url" value="${prod.url || ""}" oninput="updateProd(${idx}, 'url', this.value)" />
+
+          <label>URL da Imagem do Produto (para a vitrine)</label>
+          <input type="url" value="${prod.image || ""}" oninput="updateProd(${idx}, 'image', this.value)" />
+
+          <label class="row-check">
+            <input type="checkbox" ${isHome ? "checked" : ""} onchange="updateProd(${idx}, 'visibleOnHome', this.checked); renderProducts();" />
+            Mostrar na vitrine da página inicial (desmarque para deixar oculto só para Pinterest)
+          </label>
+
+          <label class="row-check">
+            <input type="checkbox" ${prod.active !== false ? "checked" : ""} onchange="updateProd(${idx}, 'active', this.checked)" />
+            Link ativo
+          </label>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderButtons() {
+      const container = document.getElementById("buttonsContainer");
+      container.innerHTML = "";
+
+      (config.extraButtons || []).forEach((btn, idx) => {
+        const div = document.createElement("div");
+        div.className = "item-box";
+        div.innerHTML = `
+          <div class="item-header">
+            <strong>Botão #${idx + 1}</strong>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-sm" onclick="moveItem('extraButtons', ${idx}, -1)">↑</button>
+              <button type="button" class="btn-sm" onclick="moveItem('extraButtons', ${idx}, 1)">↓</button>
+              <button type="button" class="btn-sm btn-danger" onclick="removeItem('extraButtons', ${idx})">Excluir</button>
+            </div>
+          </div>
+
+          <label>Nome do Botão (Ex: Hotmart, Kiwify, Ofertas)</label>
+          <input type="text" value="${btn.label || ""}" oninput="config.extraButtons[${idx}].label = this.value" />
+
+          <label>Link de Destino</label>
+          <input type="url" value="${btn.url || ""}" oninput="config.extraButtons[${idx}].url = this.value" />
+
+          <label class="row-check">
+            <input type="checkbox" ${btn.active !== false ? "checked" : ""} onchange="config.extraButtons[${idx}].active = this.checked" />
+            Ativo (exibir no site)
+          </label>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function updateProd(idx, field, value) {
+      config.products[idx][field] = value;
+      if (field === "name") {
+        config.products[idx].slug = slugify(value);
+      }
+    }
+
+    function addProduct() {
+      config.products = config.products || [];
+      config.products.unshift({
+        id: "prod-" + Date.now(),
+        slug: "novo-produto-" + Date.now(),
+        name: "Novo Produto",
+        image: "",
+        url: "",
+        visibleOnHome: false,
+        active: true
+      });
+      renderProducts();
+    }
+
+    function addExtraButton() {
+      config.extraButtons = config.extraButtons || [];
+      config.extraButtons.push({
+        id: "btn-" + Date.now(),
+        label: "Nova Plataforma",
+        url: "https://",
+        active: true
+      });
+      renderButtons();
+    }
+
+    function moveItem(key, idx, dir) {
+      const list = config[key];
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      key === "products" ? renderProducts() : renderButtons();
+    }
+
+    function removeItem(key, idx) {
+      config[key].splice(idx, 1);
+      key === "products" ? renderProducts() : renderButtons();
+    }
+
+    async function loadConfig() {
+      const res = await fetch("/api/config");
+      config = await res.json();
+
+      document.getElementById("bannerUrl").value = config.bannerUrl || "";
+      document.getElementById("ctaVisible").checked = config.cta?.visible !== false;
+      document.getElementById("ctaTitle").value = config.cta?.title || "";
+      document.getElementById("ctaSubtitle").value = config.cta?.subtitle || "";
+      document.getElementById("ctaUrl").value = config.cta?.url || "";
+      document.getElementById("featuredTitle").value = config.featuredTitle || "";
+      document.getElementById("extraButtonsTitle").value = config.extraButtonsTitle || "";
+      document.getElementById("footerText").value = config.footerText || "";
+      document.getElementById("gaId").value = config.gaId || "";
+
+      renderProducts();
+      renderButtons();
+    }
+
+    async function saveConfig() {
+      config.bannerUrl = document.getElementById("bannerUrl").value.trim();
+      config.cta = {
+        visible: document.getElementById("ctaVisible").checked,
+        title: document.getElementById("ctaTitle").value,
+        subtitle: document.getElementById("ctaSubtitle").value,
+        url: document.getElementById("ctaUrl").value.trim()
+      };
+      config.featuredTitle = document.getElementById("featuredTitle").value;
+      config.extraButtonsTitle = document.getElementById("extraButtonsTitle").value;
+      config.footerText = document.getElementById("footerText").value;
+      config.gaId = document.getElementById("gaId").value.trim();
+
+      const res = await fetch("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(config)
+      });
+
+      if (res.ok) {
+        showToast("Alterações salvas e publicadas no site!");
+      } else {
+        const err = await res.json();
+        showToast("Erro ao salvar: " + (err.error || "verifique o KV"), true);
+      }
+    }
+
+    loadConfig();
+  </script>
+</body>
+</html>
