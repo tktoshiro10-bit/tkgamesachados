@@ -3,201 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TK Games Achados.com.br</title>
+  <title>Achados e Ofertas</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+
     body {
-      background-color: #0b0b0e;
+      background-color: #0d0d0d;
       color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
     }
+
     .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 12px 14px 28px;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
+
+    /* Banner / Capa reduzido */
     .banner {
       width: 100%;
-      border-radius: 8px;
+      height: 160px; /* Altura reduzida para puxar o restante para cima */
+      border: 1px solid #d4af37;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      background-color: #141414;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     .banner img {
-      display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover; /* Garante que a imagem preencha sem distorcer */
     }
-    .cta-btn {
+
+    /* Botão principal */
+    .btn-loja {
       display: block;
-      width: 100%;
-      margin: 14px 0 22px;
-      padding: 12px 16px;
-      text-align: center;
       text-decoration: none;
-      border-radius: 8px;
-      border: 2px solid #f0c84b;
-      background: linear-gradient(180deg, #5a4010 0%, #2c1e06 50%, #4d360c 100%);
-      box-shadow: 0 0 14px rgba(240, 200, 75, 0.25);
-    }
-    .cta-titulo {
-      display: block;
-      color: #ffd859;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      line-height: 1.25;
-    }
-    .cta-sub {
-      display: block;
-      color: #f3ead0;
-      font-size: 12px;
-      margin-top: 3px;
-    }
-    .secao-titulo {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      background: linear-gradient(180deg, #5c4308 0%, #3a2904 100%);
+      border: 1.5px solid #e5b842;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
       color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
+
+    .btn-loja strong {
+      display: block;
+      font-size: 16px;
+      color: #ffda73;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .btn-loja span {
+      font-size: 12px;
+      color: #e0e0e0;
+    }
+
+    /* Seção de Produtos */
+    .secao-titulo {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
     .grid-produtos {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    .card {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
+
+    .card-produto {
       background-color: #ffffff;
       color: #111111;
-      border-radius: 10px;
       border: 2px solid #d4af37;
-      overflow: hidden;
-    }
-    .card-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background-color: #f2f2f2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-    .card-img img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .card-corpo {
-      padding: 10px 10px 12px;
+      border-radius: 12px;
+      padding: 12px;
+      text-decoration: none;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-    .card-nome {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 8px;
-      color: #111111;
-    }
-    .card-rodape {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: #222222;
-    }
-    .card-seta {
-      color: #c9971a;
-      font-weight: 800;
-      font-size: 16px;
-    }
-    .aviso-afiliado {
-      margin-top: 22px;
       text-align: center;
-      font-size: 11px;
-      line-height: 1.45;
-      color: #b8b8c2;
+      gap: 10px;
+    }
+
+    .card-produto h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .card-produto img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
     }
   </style>
 </head>
 <body>
-  <main class="container">
+
+  <div class="container">
+    <!-- Substitua 'capa.jpg' pelo nome exato do arquivo da sua capa/logo -->
     <div class="banner">
-      <img src="URL_DO_BANNER" alt="TK Games Achados.com.br - Tecnologia, Games e Acessórios">
+      <img src="capa.jpg" alt="Capa da Loja">
     </div>
 
-    <a href="URL_DA_LOJA" class="cta-btn">
-      <span class="cta-titulo">VISITAR MINHA LOJA<br>CLIQUE AQUI</span>
-      <span class="cta-sub">Confira todos os nossos produtos e ofertas.</span>
+    <!-- Substitua '#' pelo link da sua loja -->
+    <a href="#" class="btn-loja">
+      <strong>VISITAR MINHA LOJA<br>CLIQUE AQUI</strong>
+      <span>Confira todos os nossos produtos e ofertas.</span>
     </a>
 
     <h2 class="secao-titulo">Produtos em destaque</h2>
 
-    <section class="grid-produtos">
-      <a href="LINK_MOUSE_LOGITECH_G" class="card">
-        <div class="card-img">
-          <img src="URL_IMG_MOUSE" alt="Mouse Logitech G">
-        </div>
-        <div class="card-corpo">
-          <div class="card-nome">Mouse Logitech G</div>
-          <div class="card-rodape">
-            <span>Acessar produto</span>
-            <span class="card-seta">&#8599;</span>
-          </div>
-        </div>
+    <div class="grid-produtos">
+      <!-- Produto 1: Substitua '#' pelo link de afiliado e 'mouse.jpg' pela foto -->
+      <a href="#" class="card-produto">
+        <h3>Mouse Logitech G</h3>
+        <img src="mouse.jpg" alt="Mouse Logitech G">
       </a>
 
-      <a href="LINK_TECLADO_REDRAGON" class="card">
-        <div class="card-img">
-          <img src="URL_IMG_TECLADO" alt="Teclado Redragon">
-        </div>
-        <div class="card-corpo">
-          <div class="card-nome">Teclado Redragon</div>
-          <div class="card-rodape">
-            <span>Acessar produto</span>
-            <span class="card-seta">&#8599;</span>
-          </div>
-        </div>
+      <!-- Produto 2: Substitua '#' pelo link de afiliado e 'teclado.jpg' pela foto -->
+      <a href="#" class="card-produto">
+        <h3>Teclado Redragon</h3>
+        <img src="teclado.jpg" alt="Teclado Redragon">
       </a>
+    </div>
+  </div>
 
-      <a href="LINK_HEADSET_JBL" class="card">
-        <div class="card-img">
-          <img src="URL_IMG_HEADSET" alt="Headset JBL">
-        </div>
-        <div class="card-corpo">
-          <div class="card-nome">Headset JBL</div>
-          <div class="card-rodape">
-            <span>Acessar produto</span>
-            <span class="card-seta">&#8599;</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="LINK_MONITOR_LG_ULTRAGEAR" class="card">
-        <div class="card-img">
-          <img src="URL_IMG_MONITOR" alt="Monitor LG UltraGear">
-        </div>
-        <div class="card-corpo">
-          <div class="card-nome">Monitor LG UltraGear</div>
-          <div class="card-rodape">
-            <span>Acessar produto</span>
-            <span class="card-seta">&#8599;</span>
-          </div>
-        </div>
-      </a>
-    </section>
-
-    <footer class="aviso-afiliado">
-      Publicidade — Link de afiliado.<br>
-      Como associado da Amazon, eu ganho com compras qualificadas.
-    </footer>
-  </main>
 </body>
 </html>
